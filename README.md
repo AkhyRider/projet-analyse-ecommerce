@@ -1,4 +1,7 @@
-# 🛒 Analyse E-Commerce Olist — Projet Data Analysis
+<p align="center"><img src="banner.svg" alt="Analyse e-commerce Olist" width="100%"></p>
+
+**Étude de cas :** [portfolio-ay-kh.netlify.app/project-olist](https://portfolio-ay-kh.netlify.app/project-olist.html)
+
 
 ![Python](https://img.shields.io/badge/Python-3.14.4-blue?logo=python)
 ![Pandas](https://img.shields.io/badge/Pandas-3.0.2-150458?logo=pandas)
