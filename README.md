@@ -1,161 +1,82 @@
 <p align="center"><img src="banner.svg" alt="Analyse e-commerce Olist" width="100%"></p>
 
-**Étude de cas :** [portfolio-ay-kh.netlify.app/project-olist](https://portfolio-ay-kh.netlify.app/project-olist.html)
+Olist est une marketplace brésilienne qui a publié ses données de commandes de 2016 à 2018. Je m'en suis servi dans le cadre d'un cours d'analyse de données pour répondre à quatre questions qu'un responsable e-commerce pourrait se poser. Le projet est encore en cours.
 
+L'étude de cas est sur [mon portfolio](https://portfolio-ay-kh.netlify.app/project-olist.html).
 
-![Python](https://img.shields.io/badge/Python-3.14.4-blue?logo=python)
-![Pandas](https://img.shields.io/badge/Pandas-3.0.2-150458?logo=pandas)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
-![Status](https://img.shields.io/badge/Status-En%20cours-yellow)
+## Les questions
 
-> **Projet académique** — Analyse exploratoire du dataset public Olist (E-Commerce brésilien, 2016-2018).  
-> Réalisé dans le cadre d'un cours d'analyse de données avec Pandas, Matplotlib et Seaborn.
+| Question | Méthode |
+|---|---|
+| Quelles catégories de produits rapportent le plus ? | `groupby` et `pivot_table` |
+| Comment évolue le chiffre d'affaires mois par mois entre 2016 et 2018 ? | Analyse temporelle avec `resample` |
+| Une livraison lente fait-elle baisser la note des clients ? | Corrélation et boxplot |
+| Quels États brésiliens achètent le plus ? | Agrégation par État |
 
----
-
-## 🎯 Questions Métier
-
-| # | Question | Méthode |
-|---|----------|---------|
-| 1 | Quelles **catégories de produits** génèrent le plus de CA ? | `groupby` + `pivot_table` |
-| 2 | Comment évolue le **CA mensuel** entre 2016 et 2018 ? | Analyse temporelle, `resample` |
-| 3 | Quel est l'impact du **délai de livraison** sur la satisfaction client ? | Corrélation, boxplot |
-| 4 | Quels **États brésiliens** sont les plus dynamiques ? | Agrégation géographique |
-
----
-
-## 📁 Structure du Projet
+## Organisation du dépôt
 
 ```
 projet-analyse-ecommerce/
 ├── data/
-│   ├── raw/                          # Fichiers CSV Olist bruts
-│   │   ├── olist_orders_dataset.csv
-│   │   ├── olist_customers_dataset.csv
-│   │   ├── olist_order_items_dataset.csv
-│   │   ├── olist_products_dataset.csv
-│   │   ├── olist_order_payments_dataset.csv
-│   │   ├── olist_order_reviews_dataset.csv
-│   │   └── product_category_name_translation.csv
-│   └── master_clean.csv              # Table jointe et nettoyée (généré)
-│
+│   ├── raw/                  fichiers CSV Olist bruts (à télécharger, voir plus bas)
+│   └── master_clean.csv      table jointe et nettoyée, créée par le premier notebook
 ├── notebooks/
-│   ├── 01_nettoyage.ipynb            # Nettoyage, jointures, feature engineering
-│   └── 02_analyse.ipynb              # Exploration, visualisations, réponses
-│
+│   ├── 01_nettoyage.ipynb    nettoyage, jointures et nouvelles colonnes
+│   └── 02_analyse.ipynb      exploration, graphiques et réponses aux questions
 ├── outputs/
-│   └── figures/                      # Graphiques exportés en PNG
-│       ├── fig1_top10_categories_ca.png
-│       ├── fig2_ca_mensuel.png
-│       ├── fig3_delai_satisfaction.png
-│       ├── fig4_boxplot_delai_notes.png
-│       └── fig5_performance_etats.png
-│
-├── requirements.txt                  # Dépendances Python exactes
-└── README.md                         # Ce fichier
+│   └── figures/              graphiques exportés en PNG
+├── requirements.txt          dépendances Python
+└── README.md
 ```
 
----
+## Lancer les notebooks
 
-## 🚀 Installation & Démarrage
-
-### 1. Cloner le dépôt
+Clonez le dépôt et installez les dépendances dans un environnement virtuel :
 
 ```bash
 git clone https://github.com/AkhyRider/projet-analyse-ecommerce.git
 cd projet-analyse-ecommerce
-```
-
-### 2. Créer l'environnement virtuel
-
-```bash
 python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS/Linux
-source .venv/bin/activate
-```
-
-### 3. Installer les dépendances
-
-```bash
+source .venv/bin/activate        # sous Windows : .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Accéder aux données
+Les données ne sont pas dans le dépôt. Téléchargez les fichiers CSV du [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) sur Kaggle (un compte gratuit suffit) et placez-les dans `data/raw/`.
 
-Le dataset Olist est disponible gratuitement sur Kaggle :
+Lancez ensuite `jupyter lab` et exécutez `01_nettoyage.ipynb` avant `02_analyse.ipynb` : le premier crée `data/master_clean.csv`, le second les graphiques de `outputs/figures/`. Pour vérifier qu'un notebook tourne de bout en bout, utilisez « Restart Kernel and Run All Cells ».
 
-🔗 **[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)**
+## Les graphiques
 
-**Étapes :**
-1. Créez un compte Kaggle (gratuit)
-2. Téléchargez tous les fichiers CSV du dataset
-3. Placez-les dans le dossier `data/raw/`
+![Chiffre d'affaires mensuel](outputs/figures/fig2_ca_mensuel.png)
 
-### 5. Lancer les notebooks
+![Les 10 catégories qui rapportent le plus](outputs/figures/fig1_top10_categories_ca.png)
 
-```bash
-jupyter notebook
-# ou
-jupyter lab
-```
+![Délai de livraison et satisfaction](outputs/figures/fig3_delai_satisfaction.png)
 
-Exécutez les notebooks **dans l'ordre** :
-1. `01_nettoyage.ipynb` → génère `data/master_clean.csv`
-2. `02_analyse.ipynb` → génère les graphiques dans `outputs/figures/`
+![Chiffre d'affaires par État](outputs/figures/fig5_performance_etats.png)
 
-> ⚠️ **Important** : Cliquez sur *Kernel → Restart & Run All* pour vérifier que chaque notebook s'exécute de bout en bout sans erreur.
-
----
-
-## 📊 Aperçu des Visualisations
-
-### Évolution du CA mensuel
-![CA mensuel](outputs/figures/fig2_ca_mensuel.png)
-
-### Top 10 catégories par CA
-![Top catégories](outputs/figures/fig1_top10_categories_ca.png)
-
-### Impact du délai de livraison sur la satisfaction
-![Délai vs Satisfaction](outputs/figures/fig3_delai_satisfaction.png)
-
-### Performance géographique par État
-![Performance États](outputs/figures/fig5_performance_etats.png)
-
----
-
-## 🔑 Résultats Clés
+## Ce qui en ressort
 
 | Indicateur | Valeur |
-|------------|--------|
-| Commandes analysées | ~96 000 (livrées) |
-| Période | Oct. 2016 — Août 2018 |
-| CA total estimé | R$ 13,5M+ |
-| Panier moyen | ~R$ 140 |
-| Note de satisfaction moyenne | 4.07 / 5 |
-| Catégorie #1 | health_beauty |
-| État #1 | São Paulo (SP, ~40% du CA) |
+|---|---|
+| Commandes livrées analysées | environ 96 000 |
+| Période | octobre 2016 à août 2018 |
+| Chiffre d'affaires | plus de 13,5 millions de réals |
+| Panier moyen | environ 140 réals |
+| Note moyenne | 4,07 sur 5 |
+| Catégorie qui rapporte le plus | santé et beauté (`health_beauty`) |
+| État qui achète le plus | São Paulo, avec environ 40 % du chiffre d'affaires |
 
----
+## Les limites de l'analyse
 
-## 🚧 Limites de l'Analyse
+- 22 mois de données, c'est court pour parler de saisonnalité sur plusieurs années.
+- Il n'y a pas de données sur les retours, donc une partie des clients mécontents nous échappe.
+- Le lien entre délai et note est une corrélation, ce n'est pas une preuve de cause à effet.
+- São Paulo pèse tellement lourd qu'il peut cacher ce qui se passe dans les autres États.
+- Les montants ne sont pas corrigés de l'inflation.
 
-1. **Période limitée** : Seulement ~22 mois, insuffisant pour valider les saisonnalités sur plusieurs cycles.
-2. **Pas de données de retours** : L'insatisfaction liée aux retours produits n'est pas capturée.
-3. **Causalité délai/satisfaction** : La corrélation observée ne prouve pas la causalité.
-4. **Biais géographique** : Surreprésentation de SP qui peut masquer des dynamiques régionales.
-5. **Inflation non corrigée** : Les montants CA ne sont pas déflatés.
+## Licence
 
----
+Les données appartiennent à Olist et sont utilisées à des fins pédagogiques (licence CC BY-NC-SA 4.0). Le code est sous licence MIT.
 
-## 👨‍💻 Auteur
-
-**AkhyRider** — [GitHub Profile](https://github.com/AkhyRider)
-
----
-
-## 📄 Licence
-
-Dataset : © Olist — Usage éducatif sous licence CC BY-NC-SA 4.0  
-Code : MIT License
+Auteur : Aymen Khlifi ([AkhyRider](https://github.com/AkhyRider)).

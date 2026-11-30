@@ -3,8 +3,6 @@
   <radialGradient id="g" gradientUnits="userSpaceOnUse" cx="1100" cy="80" r="16" spreadMethod="repeat"><stop offset=".9" stop-color="#f4cf5a" stop-opacity="0"/><stop offset=".95" stop-color="#f4cf5a" stop-opacity=".16"/><stop offset="1" stop-color="#f4cf5a" stop-opacity="0"/></radialGradient>
   <clipPath id="c"><rect width="1280" height="320" rx="22"/></clipPath>
   <g clip-path="url(#c)"><rect width="1280" height="320" fill="url(#g)"/></g>
-  <text x="64" y="92" font-family="'Segoe Print','Bradley Hand',cursive" font-size="28" fill="#f4cf5a">cours d'analyse de données</text>
-  <text x="62" y="186" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="84" fill="#eef3fb" letter-spacing="-2">Olist</text>
-  <text x="66" y="246" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="27" fill="#eef3fb" fill-opacity=".82">96 000 commandes, 4 questions métier · Python, Pandas, Seaborn</text>
-  <rect x="66" y="270" width="72" height="5" rx="2.5" fill="#f4cf5a"/>
+  <text x="62" y="168" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="700" font-size="88" fill="#ffffff" letter-spacing="-3">Olist</text>
+  <text x="66" y="230" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="28" fill="#f4cf5a">Les commandes d'une marketplace brésilienne, analysées en Python</text>
 </svg>
